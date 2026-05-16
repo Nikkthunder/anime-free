@@ -491,13 +491,6 @@ const Watch = () => {
             </div>
           </div>
 
-          {/* API mode indicator */}
-          {!useApiMode && (
-            <div className="local-mode-banner">
-              📌 Using local data — start the backend API at localhost:4000 for live streaming
-            </div>
-          )}
-
           <AdSlot slotName="native" />
 
           {/* ── Anime Info ── */}
