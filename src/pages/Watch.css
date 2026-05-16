@@ -1,0 +1,483 @@
+.watch-page {
+  padding-top: calc(var(--nav-height) + 1rem);
+  padding-bottom: 4rem;
+  background-color: #050508;
+}
+
+/* ── Loading / Error Screens ── */
+.watch-loading-screen {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--text-muted);
+}
+
+.watch-loading-screen p {
+  font-size: 1.2rem;
+}
+
+/* ── Layout ── */
+.watch-container {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 2rem;
+  align-items: start;
+}
+
+.player-section {
+  width: 100%;
+}
+
+/* ── Video Player ── */
+.video-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.video-player {
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  display: block;
+}
+
+.video-iframe {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Stream Overlays ── */
+.stream-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.85);
+  color: var(--text-muted);
+  gap: 1rem;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+}
+
+.stream-overlay p {
+  font-size: 1rem;
+  text-align: center;
+  max-width: 320px;
+}
+
+.stream-error {
+  color: #f87171;
+}
+
+.stream-error p {
+  color: #fca5a5;
+}
+
+/* ── Spinner Animation ── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  color: var(--accent-red);
+}
+
+/* ── No Episode Placeholder ── */
+.no-episode-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #444;
+  gap: 1rem;
+}
+
+/* ── Player Controls ── */
+.player-controls-wrapper {
+  background-color: var(--bg-secondary);
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Local mode info banner */
+.local-mode-banner {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.15), rgba(245, 158, 11, 0.05));
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #fbbf24;
+  padding: 0.75rem 1rem;
+  border-radius: var(--border-radius);
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.source-toggles {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.source-btn {
+  background-color: #333;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+}
+
+.source-btn.active {
+  background-color: var(--accent-red);
+}
+
+.source-btn:hover:not(.active) {
+  background-color: #444;
+}
+
+.action-toggles {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.subtitle-select {
+  background-color: #333;
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  border: 1px solid #444;
+  font-size: 0.8rem;
+  cursor: pointer;
+  width: auto;
+  min-width: 120px;
+}
+
+.icon-btn {
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.icon-btn:hover {
+  color: white;
+}
+
+/* ── Theater Mode ── */
+.watch-page.theater-mode .watch-container {
+  grid-template-columns: 1fr;
+  max-width: 100%;
+  padding: 0;
+}
+
+.watch-page.theater-mode .player-section {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.watch-page.theater-mode .sidebar-section {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: 0 2rem;
+}
+
+/* ── Anime Details ── */
+.anime-details-watch {
+  margin-bottom: 3rem;
+}
+
+.watch-title {
+  font-size: 2rem;
+  color: var(--accent-red);
+}
+
+.episode-title {
+  font-size: 1.25rem;
+  color: white;
+  margin-bottom: 1rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+.watch-meta {
+  display: flex;
+  gap: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.watch-genres {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.watch-genres .genre-tag {
+  background-color: rgba(230, 57, 70, 0.15);
+  color: var(--accent-red);
+  padding: 0.3rem 0.7rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid rgba(230, 57, 70, 0.3);
+  transition: var(--transition);
+}
+
+.watch-genres .genre-tag:hover {
+  background-color: var(--accent-red);
+  color: white;
+}
+
+.watch-desc {
+  color: #ccc;
+  line-height: 1.8;
+}
+
+/* ── Episode List Sidebar ── */
+.episode-list-container {
+  background-color: var(--bg-secondary);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.episode-list-container h3 {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 0.5rem;
+}
+
+.episode-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem 0;
+  color: var(--text-muted);
+  justify-content: center;
+}
+
+.episode-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.episode-item {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem;
+  background-color: #1a1a24;
+  border-radius: 4px;
+  gap: 1rem;
+  transition: var(--transition);
+  cursor: pointer;
+  border: none;
+  color: inherit;
+  text-align: left;
+  font-family: var(--font-body);
+  width: 100%;
+}
+
+.episode-item:hover {
+  background-color: #252533;
+}
+
+.episode-item.active {
+  background-color: var(--accent-red);
+  color: white;
+}
+
+.episode-item.active .ep-title {
+  color: white;
+}
+
+.ep-num {
+  font-weight: 700;
+  font-size: 1.1rem;
+  min-width: 30px;
+}
+
+.ep-info {
+  flex: 1;
+}
+
+.ep-title {
+  font-size: 0.9rem;
+  color: #ddd;
+}
+
+.ep-duration {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.filler-badge {
+  background-color: #f59e0b;
+  color: black;
+  font-size: 0.6rem;
+  padding: 0.1rem 0.3rem;
+  border-radius: 2px;
+  font-weight: bold;
+  margin-top: 0.2rem;
+  display: inline-block;
+}
+
+/* ── Related Anime ── */
+.related-anime-container h3 {
+  margin-bottom: 1rem;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.related-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.related-item img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.related-item span {
+  font-size: 0.85rem;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.related-item:hover span {
+  color: var(--accent-red);
+}
+
+/* ── Comments ── */
+.comments-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.comment-form {
+  margin-bottom: 2rem;
+}
+
+.comment-form textarea {
+  margin-bottom: 1rem;
+  resize: vertical;
+}
+
+.comment-item {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.comment-avatar {
+  width: 40px;
+  height: 40px;
+  background-color: var(--accent-red);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.comment-content {
+  background-color: var(--bg-secondary);
+  padding: 1rem;
+  border-radius: var(--border-radius);
+  flex: 1;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.comment-author {
+  font-weight: bold;
+  color: var(--accent-gold);
+}
+
+.comment-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .watch-container {
+    grid-template-columns: 1fr;
+  }
+
+  .watch-page.theater-mode .sidebar-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .player-controls-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .action-toggles {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .subtitle-select {
+    width: 100%;
+  }
+}
